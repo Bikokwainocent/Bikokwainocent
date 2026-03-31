@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bikokwa Inocent — HR Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f2444;
+    --navy-mid: #1b3a6b;
+    --blue: #2e75b6;
+    --blue-light: #4a90d9;
+    --blue-pale: #d6e4f5;
+    --blue-ghost: #edf4fc;
+    --white: #ffffff;
+    --off-white: #f7fafd;
+    --text: #0f1923;
+    --text-muted: #4a5568;
+    --text-light: #718096;
+    --border: #dce8f5;
+    --gold: #c9a227;
+    --gold-light: #f5e6b4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15, 36, 68, 0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(74, 144, 217, 0.2);
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-brand span { color: var(--blue-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 60px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 70% 50%, rgba(46,117,182,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(46,117,182,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,117,182,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(46,117,182,0.15);
+    border: 1px solid rgba(46,117,182,0.3);
+    color: var(--blue-light);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-light); }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    color: var(--white);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--blue-light);
+  }
+  .hero-title {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-bio {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-bio strong { color: rgba(255,255,255,0.95); font-weight: 500; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue);
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--blue-light); color: var(--blue-light); }
+
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+    padding: 5rem 5rem 5rem 2rem;
+  }
+  .hero-stats-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(46,117,182,0.25);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 380px;
+  }
+  .stats-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(46,117,182,0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.03);
+    padding: 1.25rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .stat-box:hover { background: rgba(255,255,255,0.07); }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--blue-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 400;
+  }
+  .hero-skills-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(46,117,182,0.12);
+    border: 1px solid rgba(46,117,182,0.25);
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
+  }
+  .chip.accent { background: rgba(46,117,182,0.25); border-color: rgba(74,144,217,0.4); color: var(--blue-light); }
+
+  /* SECTIONS */
+  .section { padding: 6rem 5rem; }
+  .section-alt { background: var(--white); }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--blue);
+    border-radius: 2px;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+  .about-text p strong { color: var(--navy); font-weight: 500; }
+  .about-info-card {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 2rem;
+    color: var(--white);
+  }
+  .info-item {
+    display: flex; flex-direction: column;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .info-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-key { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); margin-bottom: 3px; }
+  .info-val { font-size: 0.9rem; color: rgba(255,255,255,0.85); font-weight: 400; }
+  .info-val a { color: var(--blue-light); text-decoration: none; }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover { border-color: var(--blue); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(46,117,182,0.12); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--blue-ghost);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+  .project-type {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1.25rem; }
+  .project-tag {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: var(--blue-ghost);
+    color: var(--blue);
+    border: 1px solid var(--blue-pale);
+    font-weight: 400;
+  }
+  .project-result {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    background: #f0faf5;
+    border-radius: 8px;
+    border: 1px solid #c3e6d4;
+  }
+  .result-num { font-size: 1.1rem; font-weight: 600; color: #1a7a4a; }
+  .result-text { font-size: 0.78rem; color: #2d6a4f; font-weight: 400; }
+
+  /* SKILLS */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .skill-group { margin-bottom: 2.5rem; }
+  .skill-group-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy-mid);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-bar-item { margin-bottom: 1rem; }
+  .skill-bar-header {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+  .skill-bar-pct { color: var(--blue); font-weight: 500; font-size: 0.8rem; }
+  .skill-bar-track {
+    height: 5px;
+    background: var(--blue-ghost);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 100px;
+    transform-origin: left;
+    animation: growBar 1.2s cubic-bezier(0.4,0,0.2,1) forwards;
+    transform: scaleX(0);
+  }
+  @keyframes growBar { to { transform: scaleX(1); } }
+
+  .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tool-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .tool-pill:hover { border-color: var(--blue); background: var(--blue-ghost); color: var(--navy); }
+  .tool-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--blue) 0%, var(--border) 100%);
+  }
+  .timeline-item { position: relative; padding-bottom: 2.5rem; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -2.375rem;
+    top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+  .timeline-item:first-child .timeline-dot {
+    background: var(--navy);
+    box-shadow: 0 0 0 2px var(--navy);
+  }
+  .timeline-date {
+    font-size: 0.75rem;
+    color: var(--blue);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .timeline-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    padding: 3px 0 3px 1rem;
+    position: relative;
+    font-weight: 300;
+  }
+  .timeline-bullets li::before {
+    content: '';
+    position: absolute; left: 0; top: 12px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--blue-pale);
+  }
+  .timeline-bullets li strong { color: var(--navy); font-weight: 500; }
+
+  /* CERTIFICATIONS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+  .cert-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--blue); }
+  .cert-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .cert-name { font-size: 0.9rem; font-weight: 500; color: var(--navy); margin-bottom: 3px; line-height: 1.4; }
+  .cert-issuer { font-size: 0.78rem; color: var(--blue); font-weight: 400; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--navy);
+    padding: 6rem 5rem;
+    text-align: center;
+  }
+  .contact-section .section-label { color: var(--blue-light); }
+  .contact-section .section-title { color: var(--white); margin-bottom: 1rem; }
+  .contact-section .section-desc { color: rgba(255,255,255,0.55); margin: 0 auto 3rem; }
+  .contact-cards {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .contact-card {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(46,117,182,0.25);
+    border-radius: 12px;
+    padding: 1.25rem 2rem;
+    min-width: 180px;
+    transition: background 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+  .contact-card:hover { background: rgba(46,117,182,0.15); border-color: var(--blue-light); }
+  .contact-card-icon { font-size: 1.3rem; }
+  .contact-card-type { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); }
+  .contact-card-val { font-size: 0.85rem; color: rgba(255,255,255,0.8); font-weight: 400; }
+
+  /* FOOTER */
+  footer {
+    background: #080f1c;
+    padding: 1.5rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(46,117,182,0.15);
+  }
+  .footer-text { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+  .footer-link { color: rgba(74,144,217,0.6); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 4rem 2rem; }
+    .section { padding: 4rem 2rem; }
+    .about-grid, .skills-layout { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-section { padding: 4rem 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem 2rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Bikokwa <span>Inocent</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-tag">HR Professional · Nairobi, Kenya</div>
+    <h1 class="hero-name">Bikokwa<br><em>Inocent</em></h1>
+    <p class="hero-title">HR Generalist · HR Officer · HR Specialist</p>
+    <p class="hero-bio">
+      Results-oriented HR professional with <strong>4+ years</strong> of progressive experience in talent acquisition, HRIS implementation, performance management, and employee engagement across high-growth environments.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats-card">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">20%</div>
+          <div class="stat-label">Time-to-hire<br>reduction</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">15%</div>
+          <div class="stat-label">New hire<br>retention uplift</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">10%</div>
+          <div class="stat-label">Performance<br>improvement</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Years of<br>experience</div>
+        </div>
+      </div>
+      <div class="hero-skills-label">Core expertise</div>
+      <div class="skill-chips">
+        <span class="chip accent">Talent Acquisition</span>
+        <span class="chip accent">HRIS Implementation</span>
+        <span class="chip">Performance Mgmt</span>
+        <span class="chip">HR Analytics</span>
+        <span class="chip">Labour Law</span>
+        <span class="chip">Employee Relations</span>
+        <span class="chip">Payroll Admin</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-alt" id="about">
+  <div class="section-label">About me</div>
+  <h2 class="section-title">Strategic HR. People-Centric.<br>Data-Driven.</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I am an HR Generalist based in Nairobi, Kenya with a passion for building scalable people systems that drive organisational performance, compliance, and culture. My career spans full-cycle recruitment, HRIS implementation, performance frameworks, and employee engagement across both international NGOs and high-growth tech companies.
+      </p>
+      <p>
+        At <strong>d.light</strong>, I led the end-to-end implementation of an HRIS that digitised 100% of HR records, spearheaded a structured onboarding programme that improved new hire retention by <strong>15%</strong>, and delivered recruitment optimisations that cut time-to-hire by <strong>20%</strong>.
+      </p>
+      <p>
+        I hold a <strong>Bachelor of Business Administration in Human Resource Management</strong> from Murang'a University of Technology, and I am a graduate member of the <strong>Institute of Human Resource Management (IHRM), Kenya</strong>. I combine strong analytical capabilities with a human-first approach to HR.
+      </p>
+      <p>
+        I am currently seeking opportunities as an <strong>HR Officer, HR Manager, HR Specialist, or HR Generalist</strong> where I can drive impactful people operations at scale.
+      </p>
+    </div>
+    <div class="about-info-card">
+      <div class="info-item">
+        <span class="info-key">Location</span>
+        <span class="info-val">Nairobi, Kenya</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Phone</span>
+        <span class="info-val">+254 700 394 972</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Email</span>
+        <span class="info-val"><a href="mailto:nikonabiko@gmail.com">nikonabiko@gmail.com</a></span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">LinkedIn</span>
+        <span class="info-val"><a href="https://linkedin.com/in/bikokwainocent" target="_blank">linkedin.com/in/bikokwainocent</a></span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Current Role</span>
+        <span class="info-val">HR Assistant · d.light</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Open to</span>
+        <span class="info-val">HR Officer · HR Manager · HR Specialist · HR Generalist</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-label">HR Portfolio Projects</div>
+  <h2 class="section-title">Key Initiatives & Case Studies</h2>
+  <div class="section-desc">Real-world HR projects delivered across recruitment, systems, engagement, and compliance.</div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🎯</div>
+      <div class="project-type">Talent Acquisition</div>
+      <div class="project-title">ATS Optimisation & Recruitment Transformation</div>
+      <div class="project-desc">Redesigned end-to-end recruitment workflow at d.light — introducing ATS optimisation, structured interview frameworks, competency-based assessments, and real-time dashboards for hiring managers.</div>
+      <div class="project-tags">
+        <span class="project-tag">ATS</span>
+        <span class="project-tag">Structured Interviews</span>
+        <span class="project-tag">Dashboard Reporting</span>
+        <span class="project-tag">Workforce Planning</span>
+      </div>
+      <div class="project-result">
+        <span class="result-num">20%</span>
+        <span class="result-text">Reduction in average time-to-hire</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🚀</div>
+      <div class="project-type">Onboarding Design</div>
+      <div class="project-title">Structured 90-Day Onboarding Programme</div>
+      <div class="project-desc">Designed and implemented a phased 90-day onboarding framework including orientation sessions, role-specific resource toolkits, buddy systems, and milestone check-ins to accelerate new hire integration and belonging.</div>
+      <div class="project-tags">
+        <span class="project-tag">Programme Design</span>
+        <span class="project-tag">Change Management</span>
+        <span class="project-tag">Employee Experience</span>
+      </div>
+      <div class="project-result">
+        <span class="result-num">15%</span>
+        <span class="result-text">Improvement in new hire retention rate</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">💻</div>
+      <div class="project-type">HR Tech & Systems</div>
+      <div class="project-title">Full HRIS Implementation & Records Digitalisation</div>
+      <div class="project-desc">Led the full implementation of an HRIS platform at d.light — digitising 100% of HR records, establishing data governance protocols, building compliance reporting pipelines, and training HR team members on the new system.</div>
+      <div class="project-tags">
+        <span class="project-tag">HRIS</span>
+        <span class="project-tag">Data Governance</span>
+        <span class="project-tag">Compliance</span>
+        <span class="project-tag">Change Management</span>
+      </div>
+      <div class="project-result">
+        <span class="result-num">100%</span>
+        <span class="result-text">HR records digitalised — zero paper backlog</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">📊</div>
+      <div class="project-type">HR Analytics</div>
+      <div class="project-title">HR Dashboards & Workforce Analytics Suite</div>
+      <div class="project-desc">Built and maintained a suite of HR dashboards using Excel and Power BI covering headcount analytics, attrition trends, recruitment funnel metrics, engagement scores, and payroll variance reporting for senior leadership.</div>
+      <div class="project-tags">
+        <span class="project-tag">Power BI</span>
+        <span class="project-tag">Excel</span>
+        <span class="project-tag">Workforce Analytics</span>
+        <span class="project-tag">Executive Reporting</span>
+      </div>
+      <div class="project-result">
+        <span class="result-num">Real-time</span>
+        <span class="result-text">Data-driven decisions by leadership</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">⭐</div>
+      <div class="project-type">Performance Management</div>
+      <div class="project-title">Performance Review Cycle & Calibration Framework</div>
+      <div class="project-desc">Coordinated bi-annual performance review cycles — developing evaluation templates, manager calibration workshops, PIP frameworks, and structured feedback tools to standardise performance conversations across departments.</div>
+      <div class="project-tags">
+        <span class="project-tag">KPI Design</span>
+        <span class="project-tag">Manager Coaching</span>
+        <span class="project-tag">PIPs</span>
+        <span class="project-tag">Feedback Systems</span>
+      </div>
+      <div class="project-result">
+        <span class="result-num">10%</span>
+        <span class="result-text">Improvement in evaluation quality scores</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">📋</div>
+      <div class="project-type">HR Compliance</div>
+      <div class="project-title">Digital Records & Audit Readiness — ChildFund Kenya</div>
+      <div class="project-desc">Overhauled HR record management at ChildFund International Kenya — implementing digital filing systems, establishing policy communication protocols, and achieving full compliance across 5 departments for donor audit readiness.</div>
+      <div class="project-tags">
+        <span class="project-tag">Document Management</span>
+        <span class="project-tag">Audit Readiness</span>
+        <span class="project-tag">Policy Communication</span>
+        <span class="project-tag">NGO Compliance</span>
+      </div>
+      <div class="project-result">
+        <span class="result-num">100%</span>
+        <span class="result-text">Compliance across all departments in 4 weeks</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-alt" id="skills">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="divider"></div>
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group">
+        <div class="skill-group-title">Core HR Capabilities</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Talent Acquisition & Recruitment</span><span class="skill-bar-pct">95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%; animation-delay:0.1s"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>HRIS Implementation & Management</span><span class="skill-bar-pct">90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%; animation-delay:0.2s"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Performance Management</span><span class="skill-bar-pct">88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%; animation-delay:0.3s"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Employee Relations & Labour Law</span><span class="skill-bar-pct">85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%; animation-delay:0.4s"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>HR Data Analytics & Reporting</span><span class="skill-bar-pct">82%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%; animation-delay:0.5s"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Payroll & Benefits Administration</span><span class="skill-bar-pct">80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%; animation-delay:0.6s"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Platforms</div>
+        <div class="tools-grid">
+          <div class="tool-pill"><div class="tool-dot"></div>BambooHR</div>
+          <div class="tool-pill"><div class="tool-dot"></div>SAP SuccessFactors</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Workday</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Oracle HCM</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Sage HR</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Greenhouse ATS</div>
+          <div class="tool-pill"><div class="tool-dot"></div>SmartRecruiters</div>
+          <div class="tool-pill"><div class="tool-dot"></div>LinkedIn Recruiter</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Advanced Excel</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Power BI</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Power Query</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Google Sheets</div>
+        </div>
+      </div>
+      <div class="skill-group" style="margin-top:1.5rem">
+        <div class="skill-group-title">Compliance Frameworks</div>
+        <div class="tools-grid">
+          <div class="tool-pill"><div class="tool-dot" style="background:#c9a227"></div>Employment Act 2007</div>
+          <div class="tool-pill"><div class="tool-dot" style="background:#c9a227"></div>Labour Relations Act</div>
+          <div class="tool-pill"><div class="tool-dot" style="background:#c9a227"></div>OSHA Kenya</div>
+          <div class="tool-pill"><div class="tool-dot" style="background:#c9a227"></div>Data Protection Act</div>
+          <div class="tool-pill"><div class="tool-dot" style="background:#c9a227"></div>ILO Standards</div>
+          <div class="tool-pill"><div class="tool-dot" style="background:#c9a227"></div>WIBA 2007</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-label">Work History</div>
+  <h2 class="section-title">Professional Experience</h2>
+  <div class="section-desc">4+ years of progressive HR experience across tech, international NGOs, and the public sector.</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">January 2023 – Present</div>
+      <div class="timeline-role">Human Resource Assistant</div>
+      <div class="timeline-company">d.light · Nairobi, Kenya</div>
+      <ul class="timeline-bullets">
+        <li>Led full-cycle recruitment for 10+ roles; reduced time-to-hire by <strong>20%</strong> through ATS optimisation and structured interview frameworks.</li>
+        <li>Designed a 90-day structured onboarding programme, improving new hire retention by <strong>15%</strong>.</li>
+        <li>Spearheaded full HRIS implementation — digitising 100% of HR records and improving compliance reporting.</li>
+        <li>Delivered HR dashboards and workforce analytics for senior leadership decision-making.</li>
+        <li>Coordinated bi-annual performance review cycles — improving evaluation quality by <strong>10%</strong>.</li>
+        <li>Managed employee relations cases in full compliance with Kenyan Employment Act 2007.</li>
+        <li>Administered payroll and benefits via ERP systems with 100% accuracy across pay cycles.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">October 2022 – January 2023</div>
+      <div class="timeline-role">Human Resources Intern</div>
+      <div class="timeline-company">d.light · Nairobi, Kenya</div>
+      <ul class="timeline-bullets">
+        <li>Streamlined ATS-based recruitment processes, cutting candidate response time by <strong>30%</strong>.</li>
+        <li>Drafted 50+ employment contracts in full compliance with HR policies and labour laws.</li>
+        <li>Conducted exit interviews and produced quarterly retention analysis reports for management.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">June 2022 – September 2022</div>
+      <div class="timeline-role">Human Resources Intern</div>
+      <div class="timeline-company">ChildFund International Kenya · Nairobi, Kenya</div>
+      <ul class="timeline-bullets">
+        <li>Digitised HR records management, reducing document retrieval time by an estimated <strong>40%</strong>.</li>
+        <li>Achieved 100% staff compliance across 5 departments within one month of policy rollout.</li>
+        <li>Conducted training needs analysis identifying skill gaps in 3 functional areas.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">May 2019 – July 2019</div>
+      <div class="timeline-role">Human Resources Intern</div>
+      <div class="timeline-company">Nairobi City County · Nairobi, Kenya</div>
+      <ul class="timeline-bullets">
+        <li>Maintained HR records for a 200+ employee workforce in compliance with public sector standards.</li>
+        <li>Supported training coordination and policy communication across county departments.</li>
+        <li>Contributed to workforce data analysis for development planning and succession initiatives.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section section-alt">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title">Education & Certifications</h2>
+  <div class="divider"></div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">BBA — Human Resource Management</div>
+        <div class="cert-issuer">Murang'a University of Technology · 2016–2020</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">International Payroll Fundamentals Certification</div>
+        <div class="cert-issuer">Issued by Deel</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏛️</div>
+      <div>
+        <div class="cert-name">Graduate Membership</div>
+        <div class="cert-issuer">Institute of Human Resource Management (IHRM), Kenya</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📘</div>
+      <div>
+        <div class="cert-name">HR Analytics & Data-Driven Decision Making</div>
+        <div class="cert-issuer">LinkedIn Learning</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⚖️</div>
+      <div>
+        <div class="cert-name">Kenya Employment & Labour Relations Law</div>
+        <div class="cert-issuer">Ongoing CPD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2 class="section-title">Open to New Opportunities</h2>
+  <p class="section-desc">If you're hiring for an HR Officer, HR Manager, HR Specialist, or HR Generalist role, I'd love to connect.</p>
+  <div class="contact-cards">
+    <a class="contact-card" href="mailto:nikonabiko@gmail.com">
+      <div class="contact-card-icon">✉️</div>
+      <div class="contact-card-type">Email</div>
+      <div class="contact-card-val">nikonabiko@gmail.com</div>
+    </a>
+    <a class="contact-card" href="tel:+254700394972">
+      <div class="contact-card-icon">📞</div>
+      <div class="contact-card-type">Phone</div>
+      <div class="contact-card-val">+254 700 394 972</div>
+    </a>
+    <a class="contact-card" href="https://linkedin.com/in/bikokwainocent" target="_blank">
+      <div class="contact-card-icon">🔗</div>
+      <div class="contact-card-type">LinkedIn</div>
+      <div class="contact-card-val">bikokwainocent</div>
+    </a>
+    <a class="contact-card" href="#">
+      <div class="contact-card-icon">📍</div>
+      <div class="contact-card-type">Location</div>
+      <div class="contact-card-val">Nairobi, Kenya</div>
+    </a>
+  </div>
+  <a href="mailto:nikonabiko@gmail.com" class="btn-primary" style="font-size:1rem; padding:14px 36px;">Send me a message →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2026 Bikokwa Inocent · HR Professional · Nairobi, Kenya</div>
+  <div class="footer-text">Built for GitHub Pages · <a class="footer-link" href="https://linkedin.com/in/bikokwainocent" target="_blank">LinkedIn</a></div>
+</footer>
+
+</body>
+</html>
